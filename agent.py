@@ -46,3 +46,10 @@ def load_langchain_docs(doc_paths: list[str] | None = None) -> list[Document]:
 
 docs = load_langchain_docs()
 print(f"loaded {len(docs)} documentations pages.")
+
+
+
+# --------------- Splitting the Document ------------
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+all_splits = text_splitter.split_documents(docs)
+print(f"Split documentation into {len(all_splits)} chunks.")
