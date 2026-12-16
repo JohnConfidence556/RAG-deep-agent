@@ -63,3 +63,10 @@ embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
+# ---------------- vectore store ---------------
+from langchain_core.vectorstores import InMemoryVectorStore
+
+vector_store = InMemoryVectorStore(embeddings)
+
+vector_store.add_documents(documents=all_splits)
+print(f"Indexed {len(all_splits)} chunks.")
